@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agilityy</title>
+<meta name="description" content="Agilityy is a small software and data studio. It builds Antedate, Hiring Pulse and Bay Area Swim Coach.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://agilityy.com/">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="brand" href="./"><img src="favicon.svg" alt="" width="26" height="26">Agilityy</a></header>
+
+<main>
+<h1>Agilityy</h1>
+<p class="lead">A small software and data studio. We build the products below and run them ourselves.</p>
+
+<h2 id="products">Products</h2>
+<ul class="products">
+<li class="card product">
+<h3>Antedate <span class="tag">Coming soon</span></h3>
+<p>Prior-art discovery for expert witnesses.</p>
+</li>
+<li class="card product">
+<h3><a href="https://hiring.agilityy.com/">Hiring Pulse</a> <span class="tag live">Live</span></h3>
+<p>A weekly benchmark of startup hiring, read every day from the public job boards of 21,000+ companies and published every Monday.</p>
+<a class="go" href="https://hiring.agilityy.com/">hiring.agilityy.com</a>
+</li>
+<li class="card product">
+<h3><a href="https://bayareaswimcoach.com/">Bay Area Swim Coach</a> <span class="tag live">Live</span></h3>
+<p>Private swimming lessons for kids and adults in the San Francisco Bay Area, from beginner to stroke refinement.</p>
+<a class="go" href="https://bayareaswimcoach.com/">bayareaswimcoach.com</a>
+</li>
+</ul>
+
+<h2 id="contact">Contact</h2>
+<p>Write to us about any of the products or anything else. A person reads every message.</p>
+<div class="card">
+<form action="https://contact-form.leonid-25c.workers.dev/" method="post" id="contact-form">
+<label><span>Your name</span><input type="text" name="name" maxlength="120" autocomplete="name"></label>
+<label><span>E-mail</span><input type="email" name="email" autocomplete="email" required></label>
+<label class="wide"><span>Which product or topic?</span><select name="topic" id="contact-topic" required>
+<option value="">Choose one</option>
+<option value="antedate">Antedate</option>
+<option value="hiring-pulse">Hiring Pulse</option>
+<option value="swim">Bay Area Swim Coach</option>
+<option value="other">Something else</option>
+</select></label>
+<label class="wide"><span>Your message</span><textarea name="message" rows="4" maxlength="4000" required></textarea></label>
+<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+<input type="hidden" name="_subject" id="contact-subject" value="Agilityy: contact">
+<input type="hidden" name="_next" id="contact-next" value="https://agilityy.com/sent/">
+<p class="err" id="contact-err" hidden></p>
+<button type="submit" class="btn">Send</button>
+</form>
+<p class="muted small">No cookies. Your answers go to the form endpoint and from there to us; nothing else is collected. <a href="privacy/">Privacy</a>.</p>
+</div>
+</main>
+
+<footer>
+<div>© 2026 Agilityy</div>
+<nav><a href="#products">Antedate</a><a href="https://hiring.agilityy.com/">Hiring Pulse</a><a href="https://bayareaswimcoach.com/">Bay Area Swim Coach</a><a href="privacy/">Privacy</a></nav>
+</footer>
+</div>
+<script>
+(function () {
+  var f = document.getElementById("contact-form"), sel = document.getElementById("contact-topic"),
+      subj = document.getElementById("contact-subject"), next = document.getElementById("contact-next"),
+      err = document.getElementById("contact-err");
+  if (!f) return;
+  var sent = new URL("sent/", location.href).href;
+  next.value = sent;
+  var SUBJECTS = {antedate: "Agilityy: Antedate", "hiring-pulse": "Agilityy: Hiring Pulse", swim: "Agilityy: Bay Area Swim Coach", other: "Agilityy: contact"};
+  function apply() { subj.value = SUBJECTS[sel.value] || SUBJECTS.other; }
+  var q = new URLSearchParams(location.search).get("topic");
+  if (q && SUBJECTS[q]) sel.value = q;
+  sel.addEventListener("change", apply); apply();
+  if (!window.fetch) return;
+  var plain = false;
+  f.addEventListener("submit", function (ev) {
+    if (plain) return;
+    ev.preventDefault(); var b = f.querySelector("button"); b.disabled = true; b.textContent = "Sending…"; err.hidden = true;
+    fetch(f.action, {method: "POST", body: new FormData(f), headers: {"Accept": "application/json"}}).then(function (r) {
+      return r.json().catch(function () { return {ok: r.ok}; }).then(function (j) {
+        if (r.ok && j.ok !== false) { location.href = sent; return; }
+        err.textContent = (j && j.error) ? j.error : "The message could not be sent (status " + r.status + "). Please try again later.";
+        err.hidden = false; b.disabled = false; b.textContent = "Send";
+      });
+    }).catch(function () { plain = true; b.disabled = false; b.textContent = "Send"; f.submit(); });
+  });
+})();
+</script>
+</body>
+</html>
