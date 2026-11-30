@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agilityy</title>
-<meta name="description" content="Agilityy is a small software and data studio. It builds Antedate, Hiring Pulse and Bay Area Swim Coach.">
+<meta name="description" content="Agilityy is a small software and data studio. It builds and runs Antedate and Hiring Pulse.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://agilityy.com/">
@@ -16,7 +16,7 @@
 
 <main>
 <h1>Agilityy</h1>
-<p class="lead">A small software and data studio. We build the products below and run them ourselves.</p>
+<p class="lead">A small software and data studio. We build and run the products below.</p>
 
 <h2 id="products">Products</h2>
 <ul class="products">
@@ -29,15 +29,10 @@
 <p>A weekly benchmark of startup hiring, read every day from the public job boards of 21,000+ companies and published every Monday.</p>
 <a class="go" href="https://hiring.agilityy.com/">hiring.agilityy.com</a>
 </li>
-<li class="card product">
-<h3><a href="https://bayareaswimcoach.com/">Bay Area Swim Coach</a> <span class="tag live">Live</span></h3>
-<p>Private swimming lessons for kids and adults in the San Francisco Bay Area, from beginner to stroke refinement.</p>
-<a class="go" href="https://bayareaswimcoach.com/">bayareaswimcoach.com</a>
-</li>
 </ul>
 
 <h2 id="contact">Contact</h2>
-<p>Write to us about any of the products or anything else. A person reads every message.</p>
+<p>Write to us about either product, or about anything else. A person reads every message.</p>
 <div class="card">
 <form action="https://contact-form.leonid-25c.workers.dev/" method="post" id="contact-form">
 <label><span>Your name</span><input type="text" name="name" maxlength="120" autocomplete="name"></label>
@@ -46,7 +41,6 @@
 <option value="">Choose one</option>
 <option value="antedate">Antedate</option>
 <option value="hiring-pulse">Hiring Pulse</option>
-<option value="swim">Bay Area Swim Coach</option>
 <option value="other">Something else</option>
 </select></label>
 <label class="wide"><span>Your message</span><textarea name="message" rows="4" maxlength="4000" required></textarea></label>
@@ -62,7 +56,7 @@
 
 <footer>
 <div>© 2026 Agilityy</div>
-<nav><a href="#products">Antedate</a><a href="https://hiring.agilityy.com/">Hiring Pulse</a><a href="https://bayareaswimcoach.com/">Bay Area Swim Coach</a><a href="privacy/">Privacy</a></nav>
+<nav><a href="#products">Antedate</a><a href="https://hiring.agilityy.com/">Hiring Pulse</a><a href="privacy/">Privacy</a></nav>
 </footer>
 </div>
 <script>
@@ -73,7 +67,7 @@
   if (!f) return;
   var sent = new URL("sent/", location.href).href;
   next.value = sent;
-  var SUBJECTS = {antedate: "Agilityy: Antedate", "hiring-pulse": "Agilityy: Hiring Pulse", swim: "Agilityy: Bay Area Swim Coach", other: "Agilityy: contact"};
+  var SUBJECTS = {antedate: "Agilityy: Antedate", "hiring-pulse": "Agilityy: Hiring Pulse", other: "Agilityy: contact"};
   function apply() { subj.value = SUBJECTS[sel.value] || SUBJECTS.other; }
   var q = new URLSearchParams(location.search).get("topic");
   if (q && SUBJECTS[q]) sel.value = q;
