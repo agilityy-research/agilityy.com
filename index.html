@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agilityy</title>
-<meta name="description" content="Agilityy is a small software and data studio. It builds and runs Antedate and Hiring Pulse.">
+<meta name="description" content="Agilityy is a small software and data studio. It builds and runs Antedate, Hiring Pulse and Rule Desk Press.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://agilityy.com/">
@@ -23,21 +23,27 @@
 <section id="products">
 <h2>Products</h2>
 <ul class="products">
-<li class="card product">
-<h3>Antedate <span class="tag">Coming soon</span></h3>
-<p>Prior-art discovery for expert witnesses.</p>
+<li class="card product linked">
+<h3><a href="https://antedate.app/">Antedate</a> <span class="tag live">Live</span></h3>
+<p>Prior-art search and invalidity claim charts for patent litigators, experts and IP counsel.</p>
+<a class="go" href="https://antedate.app/">antedate.app</a>
 </li>
 <li class="card product linked">
 <h3><a href="https://hiring.agilityy.com/">Hiring Pulse</a> <span class="tag live">Live</span></h3>
 <p>A weekly benchmark of startup hiring, read every day from the public job boards of 21,000+ companies and published every Monday.</p>
 <a class="go" href="https://hiring.agilityy.com/">hiring.agilityy.com</a>
 </li>
+<li class="card product linked">
+<h3><a href="https://ruledeskpress.com/">Rule Desk Press</a> <span class="tag live">Live</span></h3>
+<p>Checked spreadsheet tools for rules that just changed, from the 15% condo reserve test to the new 2026 W-2 codes.</p>
+<a class="go" href="https://ruledeskpress.com/">ruledeskpress.com</a>
+</li>
 </ul>
 </section>
 
 <section id="contact">
 <h2>Contact</h2>
-<p class="contact-intro">Write to us about either product, or about anything else. A person reads every message.</p>
+<p class="contact-intro">Write to us about any of the products, or about anything else. A person reads every message.</p>
 <div class="card">
 <form action="https://contact-form.agilityy.workers.dev/" method="post" id="contact-form">
 <label><span>Your name</span><input type="text" name="name" maxlength="120" autocomplete="name"></label>
@@ -46,6 +52,7 @@
 <option value="">Choose one</option>
 <option value="antedate">Antedate</option>
 <option value="hiring-pulse">Hiring Pulse</option>
+<option value="rule-desk-press">Rule Desk Press</option>
 <option value="other">Something else</option>
 </select></label>
 <label class="wide"><span>Your message</span><textarea name="message" rows="4" maxlength="4000" required></textarea></label>
@@ -62,7 +69,7 @@
 
 <footer>
 <div>© 2026 Agilityy</div>
-<nav><a href="#products">Antedate</a><a href="https://hiring.agilityy.com/">Hiring Pulse</a><a href="privacy/">Privacy</a></nav>
+<nav><a href="https://antedate.app/">Antedate</a><a href="https://hiring.agilityy.com/">Hiring Pulse</a><a href="https://ruledeskpress.com/">Rule Desk Press</a><a href="privacy/">Privacy</a></nav>
 </footer>
 </div>
 <script>
@@ -73,7 +80,7 @@
   if (!f) return;
   var sent = new URL("sent/", location.href).href;
   next.value = sent;
-  var SUBJECTS = {antedate: "Agilityy: Antedate", "hiring-pulse": "Agilityy: Hiring Pulse", other: "Agilityy: contact"};
+  var SUBJECTS = {antedate: "Agilityy: Antedate", "hiring-pulse": "Agilityy: Hiring Pulse", "rule-desk-press": "Agilityy: Rule Desk Press", other: "Agilityy: contact"};
   function apply() { subj.value = SUBJECTS[sel.value] || SUBJECTS.other; }
   var q = new URLSearchParams(location.search).get("topic");
   if (q && SUBJECTS[q]) sel.value = q;
