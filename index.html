@@ -61,6 +61,7 @@
 <input type="hidden" name="_subject" id="contact-subject" value="Agilityy: contact">
 <input type="hidden" name="_next" id="contact-next" value="https://agilityy.com/sent/">
 <p class="err" id="contact-err" hidden></p>
+<div class="cf-turnstile" data-sitekey="0x4AAAAAAG90Xav5SCeJ2-X3" data-theme="auto" data-size="flexible" data-appearance="interaction-only"></div>
 <button type="submit" class="btn">Send</button>
 <noscript><p class="muted small">This form needs JavaScript turned on to send.</p></noscript>
 </form>
@@ -74,6 +75,7 @@
 <nav><a href="https://antedate.app/">Antedate</a><a href="https://hiring.agilityy.com/">Hiring Pulse</a><a href="https://ruledeskpress.com/">Rule Desk Press</a><a href="privacy/">Privacy</a></nav>
 </footer>
 </div>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script>
 (function () {
   var f = document.getElementById("contact-form"), sel = document.getElementById("contact-topic"),
@@ -101,6 +103,16 @@
     ev.preventDefault(); var b = f.querySelector("button"); b.disabled = true; b.textContent = "Sending…"; err.hidden = true;
     (stamp.value ? Promise.resolve() : getStamp()).then(function () {
       return new Promise(function (ok) { setTimeout(ok, stamp.value ? Math.max(0, stampAt + 3500 - Date.now()) : 0); });
+    }).then(function () {
+      // Turnstile fills a hidden cf-turnstile-response field once its check passes; wait up to 15 s for it.
+      return new Promise(function (ok) {
+        var waited = 0;
+        (function tick() {
+          var tok = f.querySelector('[name="cf-turnstile-response"]');
+          if (!window.turnstile || (tok && tok.value) || waited >= 15000) return ok();
+          waited += 250; setTimeout(tick, 250);
+        })();
+      });
     }).then(function () { return fetch(f.action, {method: "POST", body: new FormData(f), headers: {"Accept": "application/json"}}); }).then(function (r) {
       return r.json().catch(function () { return {ok: r.ok}; }).then(function (j) {
         if (r.ok && j.ok !== false) { location.href = sent; return; }
